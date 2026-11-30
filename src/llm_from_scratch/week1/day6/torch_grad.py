@@ -49,16 +49,14 @@ print("\nGradients for W2 (second layer weights):\n", W2.grad)
 
 # Training
 # Set hyperparameters
-lr = 0.001
+lr = 0.01
 epochs = 100
 
 
 loss_arr = []
 
 # The training loop
-
-print("\n-----------------------------Training---------------------------\n")
-for epoch in range(epochs):
+def forward(xs):
     hidden_layer_1 = torch.matmul(xs, W1) + b1
     hidden_layer_1_activation = torch.tanh(hidden_layer_1)
 
@@ -69,6 +67,18 @@ for epoch in range(epochs):
     output_layer = output_layer.squeeze(-1)
 
     loss = torch.sum((output_layer - ys) ** 2)
+    return loss, output_layer
+
+print("\n-----------------------------Training---------------------------\n")
+for epoch in range(epochs):
+    W1.grad.zero_()
+    b1.grad.zero_()
+    W2.grad.zero_()
+    b2.grad.zero_()
+    W3.grad.zero_()
+    b3.grad.zero_()
+
+    loss, output_layer = forward(xs)
     loss.backward()
 
     with torch.no_grad():
@@ -78,14 +88,6 @@ for epoch in range(epochs):
         b2 -= lr * b2.grad
         W3 -= lr * W3.grad
         b3 -= lr * b3.grad
-
-
-        W1.grad.zero_()
-        b1.grad.zero_()
-        W2.grad.zero_()
-        b2.grad.zero_()
-        W3.grad.zero_()
-        b3.grad.zero_()
 
     loss_arr.append(loss.item())
     if (epoch + 1) % 10 == 0:
