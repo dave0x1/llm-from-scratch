@@ -38,14 +38,14 @@ def train(num_iter, lr):
 
     return ls
 
+print(model)
+# y = train(100, 0.1)
 
-y = train(100, 2.0)
-
-plt.plot(y)
-plt.xlabel('Iterations')
-plt.ylabel('Loss')
-plt.grid(True)
-plt.show()
+# plt.plot(y)
+# plt.xlabel('Iterations')
+# plt.ylabel('Loss')
+# plt.grid(True)
+# plt.show()
 
 
 
